@@ -23,7 +23,6 @@
 \RequirePackage[protrusion=true,expansion=true]{microtype} % glyph stretch (up to 2%) + punctuation overhang at margins
 \RequirePackage{xcolor}
 \RequirePackage{graphicx}
-\RequirePackage{tikz}
 \RequirePackage{array}
 \RequirePackage{tabularx}
 \RequirePackage{enumitem}
@@ -167,9 +166,11 @@
   \iconitem{\faBirthdayCake}{\cv@age}\sep
   \iconitem{\faMapMarker*}{\cv@location}}
 
-\newlength{\photosize}\setlength{\photosize}{4.5cm}
+% photo: 4:5 portrait cut-out (transparent PNG) placed straight on the
+% page, no frame; its bottom edge is a straight crop at the chest
+\newlength{\photowidth}\setlength{\photowidth}{3.6cm}
 \newcommand{\makeheader}{%
-  \begin{minipage}[c]{\dimexpr\linewidth-\photosize-6mm\relax}
+  \begin{minipage}[c]{\dimexpr\linewidth-\photowidth-6mm\relax}
     {\fontsize{8.8}{11}\selectfont\color{muted}\cv@contact\par}%
     \vspace{6.5mm}%
     {\namefont\fontsize{25}{28}\selectfont\color{ink}\cv@name\par}%
@@ -178,12 +179,8 @@
     \vspace{3.5mm}%
     {\fontsize{9}{11}\selectfont\color{muted}\cv@details\par}%
   \end{minipage}\hfill
-  \begin{minipage}[c]{\photosize}
-    \begin{tikzpicture}
-      \clip[rounded corners=3mm] (0,0) rectangle (\photosize,\photosize);
-      \node[anchor=south west, inner sep=0] at (0,0)
-        {\includegraphics[width=\photosize]{\cv@photo}};
-    \end{tikzpicture}
+  \begin{minipage}[c]{\photowidth}
+    \includegraphics[width=\photowidth]{\cv@photo}%
   \end{minipage}\par}
 
 % ------------------------------------------------------------
