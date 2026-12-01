@@ -6,6 +6,7 @@ import {
     localeCodes,
     stripLocalePrefix,
 } from "@i18n";
+import DownloadIcon from "@images/download.svg";
 import MailIcon from "@images/mail-envelop.svg";
 import MoonIcon from "@images/theme-moon.svg";
 import SunIcon from "@images/theme-sun.svg";
@@ -49,6 +50,16 @@ const localeShortName = locale.toUpperCase();
                     href={getRelativeLocaleUrl(locale, "projects")}
                 >
                     {t("nav.projects")}
+                </a>
+                <a
+                    class="inline-flex items-center gap-2 leading-none"
+                    data-astro-prefetch="false"
+                    download
+                    href={`/cv/josu-aguinaga-cv-${locale}.pdf`}
+                    type="application/pdf"
+                >
+                    {t("nav.downloadCv")}
+                    <DownloadIcon aria-hidden="true" class="size-4 shrink-0" />
                 </a>
                 <a
                     class="inline-flex items-center gap-2 leading-none"
