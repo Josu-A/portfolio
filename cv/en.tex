@@ -1,0 +1,94 @@
+%% CV - English. Public version for aguijos.dev. Design: aguijos-cv.cls; contact details and photo: personal.tex.
+%% Build: run `latexmk` in this folder. The PDF lands in ../public/cv/
+\documentclass{aguijos-cv}
+
+\cvjobtitle{Software Engineer}
+\cvage{26 years old (born 2000)}
+\cvlocation{Zarautz (Gipuzkoa), Spain}
+
+\begin{document}
+
+\makeheader
+
+\profile{Informatics engineer (UPV/EHU, 2026) with a specialisation in Software Engineering. In university and personal projects I have built full-stack web applications, back ends in Java, .NET, Node.js and Python, and artificial intelligence and data analysis solutions. For my final-year project (9/10) I designed and built, on my own, a web platform that integrates a language model with other systems through the Model Context Protocol (MCP). Focused on software quality, teamwork and continuous learning, with an interest in technology, analytics and R\&D. Based in Zarautz; available for Donostia-San Sebastián or remote work.}
+
+\cvsection{Projects}
+
+\entry{GRAL: AI-powered web platform for learning programming}{2025 -- 2026}
+  {Final-year project (9/10) \middot UPV/EHU \middot \link{https://github.com/Josu-A/gral}{github.com/Josu-A/gral}}{%
+\begin{itemize}
+  \item Technical design, architecture and implementation, on my own, of a complete web application where students solve programming exercises and receive pedagogical feedback from an LLM.
+  \item Systems integration: a custom MCP server exposes code execution in isolated Docker containers as tools for an LLM (Latxa), consumed through an OpenAI-compatible API.
+  \item Back end in Node.js and Express with a REST API, JWT tokens, bcrypt, Helmet and Zod validation; PostgreSQL with Prisma ORM; front end in React and TypeScript.
+\end{itemize}}
+
+\entry{Artificial intelligence and data projects}{2024 -- 2026}
+  {UPV/EHU \middot \link{https://github.com/Josu-A/GalaxyCNN}{github.com/Josu-A/GalaxyCNN}}{%
+\begin{itemize}
+  \item \textbf{GalaxyCNN} (solo): ResNet-50 implemented from scratch in PyTorch and trained on a 15,000-image subset of Galaxy Zoo's 61,578 images; data augmentation and weight decay; test MAE of 6.33\% with no overfitting.
+  \item \textbf{Royal Match} (team): React and Node.js game with an opponent controlled by Llama 3; I built the LangChain integration.
+\end{itemize}}
+
+\entry{Back-end applications in Java and .NET}{2023 -- 2024}
+  {UPV/EHU \middot \link{https://github.com/Josu-A/BetsJSF}{github.com/Josu-A/BetsJSF}}{%
+\begin{itemize}
+  \item \textbf{BetsJSF} (solo): reimplemented the Bets application as a Java EE web app with JSF and PrimeFaces on Tomcat, using Hibernate (JPA) and MySQL.
+  \item \textbf{Bets21} (team): layered architecture with JAX-WS web services and JPA; Factory, Adapter and Iterator patterns; black-box and white-box testing with JUnit and Mockito, JaCoCo, GitHub Actions and SonarCloud.
+  \item \textbf{.NET applications} (team): ASP.NET Web Forms in Visual Basic .NET with access to Azure SQL Database (SQL Server) through ADO.NET; Singleton and Facade patterns.
+\end{itemize}}
+
+\entry{Other projects}{2022 -- 2025}
+  {UPV/EHU \middot \link{https://github.com/Josu-A}{github.com/Josu-A}}{%
+\begin{itemize}
+  \item \textbf{Scalable Flask service} (solo): API replicated across 3 containers behind an nginx load balancer, with MySQL and Docker Compose; monitoring with SNMP and Cacti.
+  \item \textbf{Multimedia streaming} (main developer): MPEG-DASH video and live RTMP with nginx, FFmpeg, Node.js and Docker Compose; 59-page report covering planning, budget and risks.
+  \item \textbf{FilmenGunea} (team): Django application using the MVC pattern, ORM models, class-based views and authentication.
+  \item \textbf{Distributed file system} (Python) over a custom TCP protocol; \textbf{concurrency simulation} in Java verified with LTSA; \textbf{NDS-Snake} in C for the Nintendo DS.
+\end{itemize}}
+
+\cvsection{Core competencies}
+
+\begin{cvgrid}
+  Web and back-end development & TypeScript/JavaScript, React, Node.js and Express; Java EE (JSF, JPA/Hibernate, JAX-WS); .NET Framework (ASP.NET Web Forms, VB.NET, ADO.NET); Python (Django, Flask); REST and SOAP APIs. \gridrow
+  Data and artificial intelligence & Python, Pandas, NumPy and PyTorch; language model integration through MCP, LangChain and OpenAI-compatible APIs; model evaluation (MSE, MAE). \gridrow
+  Databases & SQL; SQL Server (Azure SQL Database), PostgreSQL, MySQL, Oracle and MongoDB; database design and administration; Prisma ORM and Hibernate. \gridrow
+  Quality and development process & Design patterns, TDD, testing with JUnit and Mockito, JaCoCo coverage, continuous integration with GitHub Actions and SonarCloud; agile methodologies; Claude Code as a development assistant. \gridrow
+  Systems and deployment & Linux, Git and GitHub, Docker and Docker Compose, nginx (load balancing), TCP/IP networking, SNMP monitoring.
+\end{cvgrid}
+
+\cvsection{Languages}
+
+\languages{\lang{Spanish}{native} \lang{Basque}{native (C1)} \lang{English}{C1 (Cambridge B2 First certificate)}}
+
+\cvsection[self-initiated]{Open-source contributions}
+
+\entry{biblatex: Basque dates}{2026}
+  {\link{https://github.com/plk/biblatex/pull/1469}{plk/biblatex\#1469}}{%
+\bodytext{Fixed Basque date formatting to follow Euskaltzaindia rule 37; merged after review with the maintainer.}}
+
+\entry{goverlay: launch arguments under Wine/Proton}{2026}
+  {\link{https://github.com/benjamimgois/goverlay/pull/425}{benjamimgois/goverlay\#425}}{%
+\bodytext{Fixed launch-argument injection for games run under Wine/Proton, in an existing Pascal codebase; merged into the project.}}
+
+\cvsection{Education}
+
+\entry{Bachelor's Degree in Informatics Engineering, Software Engineering specialisation}{2021 -- 2026}
+  {University of the Basque Country (UPV/EHU) \middot Donostia-San Sebastián}{%
+\bodytext{Completed July 2026. GPA: 7.07/10. Final-year project (9/10): ``Web platform for learning programming: pedagogical feedback through LLMs and MCP''. Relevant courses: Software Engineering I and II, Software Quality, Distributed Systems (8.2), Machine Learning and Neural Networks, Database Administration (8.8), Project Management. Highest distinction (Matrícula de Honor) in Modular Programming and Object Orientation.}}
+
+\entry{Bachelor's Degree in Industrial Electronics and Automation Engineering (not completed)}{2018 -- 2021}
+  {University of the Basque Country (UPV/EHU)}{%
+\bodytext{Credits transferred to the Informatics Engineering degree.}}
+
+\cvsection{Other experience}
+
+\begin{cvgrid}
+  Music & 9 years of music theory (solfège) and 7 years of piano at music school; I also play the guitar. \gridrow
+  Basketball & Played for 3 years at ZAST.
+\end{cvgrid}
+
+\cvsection{References}
+
+\bodytext{Available upon request.}
+
+\end{document}

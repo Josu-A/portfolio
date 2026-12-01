@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# LaTeX build files for the CVs (the PDFs go to public/cv/ and are committed)
+cv/build/

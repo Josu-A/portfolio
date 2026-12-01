@@ -1,0 +1,94 @@
+%% CV - Spanish. Public version for aguijos.dev. Design: aguijos-cv.cls; contact details and photo: personal.tex.
+%% Build: run `latexmk` in this folder. The PDF lands in ../public/cv/
+\documentclass{aguijos-cv}
+
+\cvjobtitle{Ingeniero de Software}
+\cvage{26 años (n. 2000)}
+\cvlocation{Zarautz (Gipuzkoa)}
+
+\begin{document}
+
+\makeheader
+
+\profile{Ingeniero informático (UPV/EHU, 2026) con mención en Ingeniería del Software. En proyectos universitarios y personales he desarrollado aplicaciones web full-stack, backend en Java, .NET, Node.js y Python, y soluciones de inteligencia artificial y análisis de datos. En mi TFG (9/10) diseñé e implementé en solitario una plataforma web que integra un modelo de lenguaje con otros sistemas mediante Model Context Protocol (MCP). Orientado a la calidad del software, el trabajo en equipo y el aprendizaje continuo, con interés en tecnología, analítica e I+D+i. Residencia en Zarautz, con disponibilidad para Donostia-San Sebastián o teletrabajo.}
+
+\cvsection{Proyectos}
+
+\entry{GRAL: plataforma web de aprendizaje de programación con IA}{2025 -- 2026}
+  {Trabajo Fin de Grado (9/10) \middot UPV/EHU \middot \link{https://github.com/Josu-A/gral}{github.com/Josu-A/gral}}{%
+\begin{itemize}
+  \item Diseño técnico, arquitectura e implementación en solitario de una aplicación web completa donde los estudiantes resuelven ejercicios de programación y reciben retroalimentación pedagógica de un LLM.
+  \item Integración entre sistemas: un servidor MCP propio expone la ejecución de código en contenedores Docker aislados como herramientas para un LLM (Latxa), consumido mediante una API compatible con OpenAI.
+  \item Backend en Node.js y Express con API REST, tokens JWT, bcrypt, Helmet y validación con Zod; PostgreSQL con Prisma ORM; frontend en React y TypeScript.
+\end{itemize}}
+
+\entry{Proyectos de inteligencia artificial y datos}{2024 -- 2026}
+  {UPV/EHU \middot \link{https://github.com/Josu-A/GalaxyCNN}{github.com/Josu-A/GalaxyCNN}}{%
+\begin{itemize}
+  \item \textbf{GalaxyCNN} (en solitario): ResNet-50 implementada desde cero en PyTorch y entrenada con un subconjunto de 15.000 de las 61.578 imágenes de Galaxy Zoo; aumento de datos y weight decay; MAE del 6,33\% en test sin sobreajuste.
+  \item \textbf{Royal Match} (en equipo): juego en React y Node.js con un rival controlado por Llama 3; desarrollé la integración con LangChain.
+\end{itemize}}
+
+\entry{Aplicaciones backend en Java y .NET}{2023 -- 2024}
+  {UPV/EHU \middot \link{https://github.com/Josu-A/BetsJSF}{github.com/Josu-A/BetsJSF}}{%
+\begin{itemize}
+  \item \textbf{BetsJSF} (en solitario): reimplementé la aplicación Bets como aplicación web Java EE con JSF y PrimeFaces sobre Tomcat, con Hibernate (JPA) y MySQL.
+  \item \textbf{Bets21} (en equipo): arquitectura por capas con servicios web JAX-WS y JPA; patrones Factory, Adapter e Iterator; pruebas de caja negra y caja blanca con JUnit y Mockito, JaCoCo, GitHub Actions y SonarCloud.
+  \item \textbf{Aplicaciones .NET} (en equipo): ASP.NET Web Forms en Visual Basic .NET con acceso a Azure SQL Database (SQL Server) mediante ADO.NET; patrones Singleton y Facade.
+\end{itemize}}
+
+\entry{Otros proyectos}{2022 -- 2025}
+  {UPV/EHU \middot \link{https://github.com/Josu-A}{github.com/Josu-A}}{%
+\begin{itemize}
+  \item \textbf{Servicio Flask escalable} (en solitario): API replicada en 3 contenedores tras un balanceador de carga nginx, con MySQL y Docker Compose; monitorización con SNMP y Cacti.
+  \item \textbf{Streaming multimedia} (desarrollador principal): vídeo MPEG-DASH y directo RTMP con nginx, FFmpeg, Node.js y Docker Compose; memoria de 59 páginas con planificación, presupuesto y riesgos.
+  \item \textbf{FilmenGunea} (en equipo): aplicación Django con patrón MVC, modelos ORM, vistas basadas en clases y autenticación.
+  \item \textbf{Sistema de ficheros distribuido} (Python) sobre un protocolo TCP propio; \textbf{simulación concurrente} en Java verificada con LTSA; \textbf{NDS-Snake} en C para Nintendo DS.
+\end{itemize}}
+
+\cvsection{Competencias clave}
+
+\begin{cvgrid}
+  Desarrollo web y backend & TypeScript/JavaScript, React, Node.js y Express; Java EE (JSF, JPA/Hibernate, JAX-WS); .NET Framework (ASP.NET Web Forms, VB.NET, ADO.NET); Python (Django, Flask); APIs REST y SOAP. \gridrow
+  Datos e inteligencia artificial & Python, Pandas, NumPy y PyTorch; integración de modelos de lenguaje mediante MCP, LangChain y APIs compatibles con OpenAI; evaluación de modelos (MSE, MAE). \gridrow
+  Bases de datos & SQL; SQL Server (Azure SQL Database), PostgreSQL, MySQL, Oracle y MongoDB; diseño y administración de bases de datos; Prisma ORM y Hibernate. \gridrow
+  Calidad y procesos de desarrollo & Patrones de diseño, TDD, pruebas con JUnit y Mockito, cobertura con JaCoCo, integración continua con GitHub Actions y SonarCloud; metodologías ágiles; Claude Code como asistente de desarrollo. \gridrow
+  Sistemas y despliegue & Linux, Git y GitHub, Docker y Docker Compose, nginx (balanceo de carga), redes TCP/IP, monitorización con SNMP.
+\end{cvgrid}
+
+\cvsection{Idiomas}
+
+\languages{\lang{Español}{nativo} \lang{Euskera}{nativo (C1)} \lang{Inglés}{C1 (certificado Cambridge B2 First)}}
+
+\cvsection[por iniciativa propia]{Contribuciones open source}
+
+\entry{biblatex: fechas en euskera}{2026}
+  {\link{https://github.com/plk/biblatex/pull/1469}{plk/biblatex\#1469}}{%
+\bodytext{Corrección del formato de fechas en euskera según la norma 37 de Euskaltzaindia, integrada tras revisión con el mantenedor.}}
+
+\entry{goverlay: argumentos de lanzamiento en Wine/Proton}{2026}
+  {\link{https://github.com/benjamimgois/goverlay/pull/425}{benjamimgois/goverlay\#425}}{%
+\bodytext{Corrección de la inyección de argumentos de lanzamiento para juegos ejecutados con Wine/Proton, sobre código existente en Pascal; integrada en el proyecto.}}
+
+\cvsection{Formación académica}
+
+\entry{Grado en Ingeniería Informática, mención en Ingeniería del Software}{2021 -- 2026}
+  {Universidad del País Vasco (UPV/EHU) \middot Donostia-San Sebastián}{%
+\bodytext{Finalizado en julio de 2026. Nota media: 7,07. TFG (9/10): «Plataforma web para el aprendizaje de la programación: retroalimentación pedagógica a través de LLM y MCP». Asignaturas relacionadas: Ingeniería del Software I y II, Calidad del Software, Sistemas Distribuidos (8,2), Aprendizaje Automático y Redes Neuronales, Administración de Bases de Datos (8,8), Gestión de Proyectos. Matrícula de Honor en Programación Modular y Orientación a Objetos.}}
+
+\entry{Grado en Ingeniería Electrónica Industrial y Automática (no finalizado)}{2018 -- 2021}
+  {Universidad del País Vasco (UPV/EHU)}{%
+\bodytext{Créditos convalidados en el Grado en Ingeniería Informática.}}
+
+\cvsection{Otras experiencias}
+
+\begin{cvgrid}
+  Música & 9 años de solfeo y 7 de piano en la escuela de música; también toco la guitarra. \gridrow
+  Baloncesto & Jugador durante 3 años en ZAST.
+\end{cvgrid}
+
+\cvsection{Referencias}
+
+\bodytext{Disponibles a solicitud.}
+
+\end{document}

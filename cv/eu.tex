@@ -1,0 +1,94 @@
+%% CV - Basque. Public version for aguijos.dev. Design: aguijos-cv.cls; contact details and photo: personal.tex.
+%% Build: run `latexmk` in this folder. The PDF lands in ../public/cv/
+\documentclass{aguijos-cv}
+
+\cvjobtitle{Software ingeniaria}
+\cvage{26 urte (2000an jaioa)}
+\cvlocation{Zarautz (Gipuzkoa)}
+
+\begin{document}
+
+\makeheader
+
+\profile{Informatika ingeniaria (UPV/EHU, 2026), Software Ingeniaritzako aipamenarekin. Unibertsitateko eta norberaren proiektuetan full-stack web aplikazioak, Java, .NET, Node.js eta Python bidezko backendak, eta adimen artifizialeko eta datu-analisiko soluzioak garatu ditut. Gradu Amaierako Lanean (9/10) hizkuntza-eredu bat beste sistema batzuekin Model Context Protocol (MCP) bidez integratzen duen web-plataforma bat diseinatu eta inplementatu nuen. Softwarearen kalitatea, talde-lana eta etengabeko ikaskuntza ditut ardatz, eta teknologian, analitikan eta I+G+B-n interesa dut. Zarautzen bizi naiz; Donostian edo telelanean aritzeko prest.}
+
+\cvsection{Proiektuak}
+
+\entry{GRAL: programazioa ikasteko web-plataforma, adimen artifizialarekin}{2025 -- 2026}
+  {Gradu Amaierako Lana (9/10) \middot UPV/EHU \middot \link{https://github.com/Josu-A/gral}{github.com/Josu-A/gral}}{%
+\begin{itemize}
+  \item Web aplikazio oso baten diseinu teknikoa, arkitektura eta inplementazioa, bakarrik: ikasleek programazio-ariketak ebazten dituzte eta LLM baten atzeraelikadura pedagogikoa jasotzen dute.
+  \item Sistemen arteko integrazioa: MCP zerbitzari propio batek Docker edukiontzi isolatuetako kode-exekuzioa tresna gisa eskaintzen dio LLM bati (Latxa), OpenAIrekin bateragarria den API baten bidez kontsumitzen dena.
+  \item Backenda Node.js eta Express-ekin: REST APIa, JWT tokenak, bcrypt, Helmet eta Zod bidezko balidazioa; PostgreSQL eta Prisma ORM; frontenda React eta TypeScript-ekin.
+\end{itemize}}
+
+\entry{Adimen artifizialeko eta datuen proiektuak}{2024 -- 2026}
+  {UPV/EHU \middot \link{https://github.com/Josu-A/GalaxyCNN}{github.com/Josu-A/GalaxyCNN}}{%
+\begin{itemize}
+  \item \textbf{GalaxyCNN} (bakarrik): ResNet-50 hutsetik inplementatua PyTorch-en, Galaxy Zooren 61.578 irudietatik 15.000ko azpimultzo batekin entrenatua; datuen areagotzea eta weight decay; testean \%~6,33ko MAEa, gaindoitzerik gabe.
+  \item \textbf{Royal Match} (taldean): React eta Node.js-ekin egindako jokoa, Llama 3k kontrolatutako aurkari batekin; LangChain-ekiko integrazioa garatu nuen.
+\end{itemize}}
+
+\entry{Backend aplikazioak Java eta .NET-en}{2023 -- 2024}
+  {UPV/EHU \middot \link{https://github.com/Josu-A/BetsJSF}{github.com/Josu-A/BetsJSF}}{%
+\begin{itemize}
+  \item \textbf{BetsJSF} (bakarrik): Bets aplikazioa Java EE web aplikazio gisa berrinplementatu nuen, JSF eta PrimeFaces-ekin Tomcat gainean, Hibernate (JPA) eta MySQL erabiliz.
+  \item \textbf{Bets21} (taldean): geruzetako arkitektura, JAX-WS web zerbitzuekin eta JPArekin; Factory, Adapter eta Iterator patroiak; kutxa beltzeko eta kutxa zuriko probak JUnit eta Mockito-rekin, JaCoCo, GitHub Actions eta SonarCloud.
+  \item \textbf{.NET aplikazioak} (taldean): ASP.NET Web Forms Visual Basic .NET-en, Azure SQL Databaserako (SQL Server) sarbidearekin ADO.NET bidez; Singleton eta Facade patroiak.
+\end{itemize}}
+
+\entry{Beste proiektu batzuk}{2022 -- 2025}
+  {UPV/EHU \middot \link{https://github.com/Josu-A}{github.com/Josu-A}}{%
+\begin{itemize}
+  \item \textbf{Flask zerbitzu eskalagarria} (bakarrik): 3 edukiontzitan errepikatutako APIa, nginx karga-orekatzaile baten atzean, MySQL eta Docker Compose-rekin; SNMP eta Cacti bidezko monitorizazioa.
+  \item \textbf{Multimedia streaminga} (garatzaile nagusia): MPEG-DASH bideoa eta RTMP zuzenekoa nginx, FFmpeg, Node.js eta Docker Compose-rekin; plangintza, aurrekontua eta arriskuak biltzen dituen 59 orrialdeko memoria.
+  \item \textbf{FilmenGunea} (taldean): Django aplikazioa MVC patroiarekin, ORM ereduekin, klaseetan oinarritutako bistekin eta autentifikazioarekin.
+  \item \textbf{Fitxategi-sistema banatua} (Python) TCP protokolo propio baten gainean; LTSArekin egiaztatutako \textbf{simulazio konkurrentea} Javan; Nintendo DSrako \textbf{NDS-Snake} jokoa C-n.
+\end{itemize}}
+
+\cvsection{Gaitasun nagusiak}
+
+\begin{cvgrid}
+  Web garapena eta backenda & TypeScript/JavaScript, React, Node.js eta Express; Java EE (JSF, JPA/Hibernate, JAX-WS); .NET Framework (ASP.NET Web Forms, VB.NET, ADO.NET); Python (Django, Flask); REST eta SOAP APIak. \gridrow
+  Datuak eta adimen artifiziala & Python, Pandas, NumPy eta PyTorch; hizkuntza-ereduen integrazioa MCP, LangChain eta OpenAIrekin bateragarriak diren APIen bidez; ereduen ebaluazioa (MSE, MAE). \gridrow
+  Datu-baseak & SQL; SQL Server (Azure SQL Database), PostgreSQL, MySQL, Oracle eta MongoDB; datu-baseen diseinua eta administrazioa; Prisma ORM eta Hibernate. \gridrow
+  Kalitatea eta garapen-prozesuak & Diseinu-patroiak, TDD, JUnit eta Mockito bidezko probak, JaCoCo bidezko estaldura, etengabeko integrazioa GitHub Actions eta SonarCloud-ekin; metodologia arinak; Claude Code garapen-laguntzaile gisa. \gridrow
+  Sistemak eta hedapena & Linux, Git eta GitHub, Docker eta Docker Compose, nginx (karga-orekatzea), TCP/IP sareak, SNMP bidezko monitorizazioa.
+\end{cvgrid}
+
+\cvsection{Hizkuntzak}
+
+\languages{\lang{Euskara}{ama-hizkuntza (C1)} \lang{Gaztelania}{ama-hizkuntza} \lang{Ingelesa}{C1 (Cambridge B2 First ziurtagiria)}}
+
+\cvsection[nire ekimenez]{Kode irekiko ekarpenak}
+
+\entry{biblatex: euskarazko datak}{2026}
+  {\link{https://github.com/plk/biblatex/pull/1469}{plk/biblatex\#1469}}{%
+\bodytext{Euskarazko daten formatuaren zuzenketa Euskaltzaindiaren 37. arauaren arabera, mantentzailearekin berrikusi ondoren integratua.}}
+
+\entry{goverlay: abiarazte-argumentuak Wine/Proton-en}{2026}
+  {\link{https://github.com/benjamimgois/goverlay/pull/425}{benjamimgois/goverlay\#425}}{%
+\bodytext{Wine/Proton bidez exekutatutako jokoetarako abiarazte-argumentuen txertaketaren zuzenketa, lehendik zegoen Pascal kodean; proiektuan integratua.}}
+
+\cvsection{Prestakuntza akademikoa}
+
+\entry{Informatika Ingeniaritzako Gradua, Software Ingeniaritzako aipamena}{2021 -- 2026}
+  {Euskal Herriko Unibertsitatea (UPV/EHU) \middot Donostia}{%
+\bodytext{2026ko uztailean amaitua. Batez besteko nota: 7,07. Gradu Amaierako Lana (9/10): «Programazio-ikaskuntzarako web-plataforma: feedback pedagogikoa LLM eta MCP bidez». Lotutako irakasgaiak: Software Ingeniaritza I eta II, Softwarearen Kalitatea, Sistema Banatuak (8,2), Ikasketa Automatikoa eta Neurona Sareak, Datu Baseen Administrazioa (8,8), Proiektuen Kudeaketa. Matrikula-ohorea Programazio Modularra eta Objektuetara Orientazioa irakasgaian.}}
+
+\entry{Industria Elektronikaren eta Automatikaren Ingeniaritzako Gradua (amaitu gabea)}{2018 -- 2021}
+  {Euskal Herriko Unibertsitatea (UPV/EHU)}{%
+\bodytext{Kredituak Informatika Ingeniaritzako Graduan baliozkotuta.}}
+
+\cvsection{Bestelako esperientziak}
+
+\begin{cvgrid}
+  Musika & 9 urtez solfeoa eta 7 urtez pianoa ikasi nituen musika eskolan. Gitarra ere jotzen dut. \gridrow
+  Saskibaloia & 3 urtez jokalari izan nintzen ZASTen.
+\end{cvgrid}
+
+\cvsection{Erreferentziak}
+
+\bodytext{Eskatuz gero emango ditut.}
+
+\end{document}

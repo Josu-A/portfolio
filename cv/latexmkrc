@@ -1,0 +1,10 @@
+# latexmk settings for this folder: plain `latexmk` builds all three CVs
+# and copies just the PDFs into the site's public/cv/ (aguijos.dev/cv/).
+$pdf_mode = 4;                        # 4 = lualatex
+$bibtex_use = 0;                      # no bibliography, skip bibtex
+@default_files = ('es.tex', 'en.tex', 'eu.tex');
+$jobname = 'josu-aguinaga-cv-%A';     # es.tex -> josu-aguinaga-cv-es.pdf
+$aux_dir = 'build';                   # everything is built here (gitignored),
+$out_dir = 'build';                   # incl. .synctex.gz from editor builds
+$out2_dir = '../public/cv';           # final copy for the site...
+@out2_exts = ('pdf');                 # ...PDF only

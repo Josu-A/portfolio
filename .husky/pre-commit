@@ -1,1 +1,21 @@
+# CV: when anything in cv/ is staged, rebuild the PDFs in public/cv/ and
+# stage them, so the site never serves a stale CV. latexmk only recompiles
+# what changed. Skip once with `git commit --no-verify`.
+if git diff --cached --name-only -- cv/ | grep -q .; then
+    if ! git diff --quiet -- cv/; then
+        echo "pre-commit: cv/ has unstaged changes. Stage or stash them so the PDFs match the commit." >&2
+        exit 1
+    fi
+    if ! command -v latexmk >/dev/null 2>&1; then
+        echo "pre-commit: latexmk not found, cannot rebuild the CV PDFs." >&2
+        exit 1
+    fi
+    echo "pre-commit: rebuilding CV PDFs..."
+    (cd cv && latexmk -silent -interaction=nonstopmode >/dev/null) || {
+        echo "pre-commit: CV build failed, see cv/build/*.log" >&2
+        exit 1
+    }
+    git add public/cv/*.pdf
+fi
+
 pnpm dlx lint-staged
