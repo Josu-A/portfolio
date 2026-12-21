@@ -27,4 +27,7 @@ pnpm-debug.log*
 .idea/
 
 # LaTeX build files for the CVs (the PDFs go to public/cv/ and are committed)
-cv/build/
+cv/*/build/
+
+# VSCode
+.vscode/task-history.ndjson

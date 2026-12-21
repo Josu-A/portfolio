@@ -1,0 +1,24 @@
+{
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk (cv/latexmkrc)",
+      "tools": ["latexmk-cv"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk-cv",
+      "command": "sh",
+      "args": [
+        "-c",
+        "cd \"$1\" && exec latexmk -interaction=nonstopmode -file-line-error -synctex=1 \"$2\"",
+        "latexmk-cv",
+        "%WORKSPACE_FOLDER%/cv",
+        "%DOC_EXT%"
+      ],
+      "env": {}
+    }
+  ],
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.outDir": "%DIR%/build"
+}
