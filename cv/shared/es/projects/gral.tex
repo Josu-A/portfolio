@@ -1,0 +1,22 @@
+% !TEX root = ../../../full-stack/es.tex
+\cvhead{gral}{GRAL: plataforma web de aprendizaje de programación con IA}
+  {Trabajo Fin de Grado (9/10) \middot \link{https://github.com/Josu-A/gral}{github.com/Josu-A/gral}}
+
+\cvbullet{fullstack}{Desarrollé en TypeScript, JavaScript, React, Tailwind CSS, HTML, CSS una aplicación web full-stack para que los alumnos practiquen programación con retroalimentación de un LLM.}
+\cvbullet{api}{Diseñé una API REST con Node.js y Express, JWT, PostgreSQL y Prisma ORM, para proteger las cuentas y los datos de los alumnos.}
+\cvbullet{mcp}{Integré IA con un servidor MCP propio y contenedores Docker aislados, sin red y con límites de memoria, que ejecutan el código de los alumnos para que el LLM corrija a partir de resultados reales sin poner en riesgo el servidor.}
+
+% frontend
+\cvbullet{interfaz}{Desarrollé con React, TypeScript, JavaScript, Tailwind CSS, HTML y CSS la interfaz, con el editor Monaco integrado, para que los alumnos escriban y ejecuten código desde el navegador sin instalar nada.}
+\cvbullet{api-consumo}{Consumí una API REST propia (Node.js, Express, JWT y Zod) desde la interfaz para guardar los intentos de cada alumno en PostgreSQL.}
+
+% backend
+\cvbullet{api-node}{Desarrollé una API REST en Node.js, Express, TypeScript, JavaScript, PostgreSQL, Prisma ORM y dominios separados (autenticación, ejercicios, intentos y chats), para poder cambiar cada parte sin afectar a las demás.}
+\cvbullet{arquitectura}{Diseñé una arquitectura modular con dominios separados (autenticación, ejercicios, intentos y chats) y llevé a un servidor aparte solo la ejecución de código, para que el código de los alumnos no pudiera afectar al resto de la plataforma.}
+\cvbullet{seguridad}{Protegí la API con JWT de acceso y refresco, bcrypt, Helmet, límite de peticiones y validación con Zod, y registré la actividad con Winston, para proteger las cuentas de los alumnos y diagnosticar errores.}
+\cvbullet{mcp-node}{Construí un servidor MCP en Node.js que crea con dockerode un contenedor Docker sin red por ejecución, con tiempos máximos validados con Zod, para que un LLM corrija a partir de resultados reales sin poner en riesgo el servidor.}
+
+% IA
+\cvbullet{tutor}{Desarrollé con un LLM (Latxa, modelo en euskera) un tutor de programación con chat y retroalimentación pedagógica basada en la ejecución real del código, para que las correcciones no dependan de suposiciones del modelo.}
+\cvbullet{mcp-agente}{Diseñé un servidor MCP propio que ofrece al agente, como herramienta, la ejecución de código en contenedores Docker sin red y con límites de memoria, procesos y tiempo, para ejecutar sin riesgo el código que escriben los alumnos.}
+\cvbullet{llm-api}{Conecté el LLM mediante el SDK de OpenAI en una aplicación con TypeScript, JavaScript, React, una API REST en Node.js y PostgreSQL, para poder cambiar de proveedor sin tocar el código.}

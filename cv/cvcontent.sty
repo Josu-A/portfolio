@@ -1,0 +1,113 @@
+%% cvcontent.sty - shared CV text. Every fact is written once, in shared/<lang>/,
+%% and each CV (full-stack/es.tex, python/es.tex, ...) only picks what it shows.
+%%
+%%   \usepackage[es]{cvcontent}      language folder (default es); also loads
+%%                                   shared/<lang>/details.tex (age, location, section titles)
+%%   \education{grado, electronica}  education section, items from shared/<lang>/education.tex
+%%   \projects                       projects heading
+%%   \project[head]{file}{key, ...}  one project from shared/<lang>/projects/<file>.tex,
+%%                                   with the bullets named by the keys, in that order;
+%%                                   head (title and meta line) defaults to the file name
+%%   \otherexperience                shared/<lang>/other-experience.tex
+%%
+%% Content files declare \cvhead{head}{title}{meta line} and \cvbullet{key}{text}.
+%% A key belongs to the file that declares it.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cvcontent}[2026/12/20 shared CV content]
+
+\def\cvcontent@lang{es}
+\DeclareOption*{\edef\cvcontent@lang{\CurrentOption}}
+\ProcessOptions\relax
+
+\ExplSyntaxOn
+\tl_const:Ne \c__cvc_dir_tl { shared / \cvcontent@lang }
+\tl_new:N \l__cvc_ns_tl
+\tl_new:N \l__cvc_head_tl
+
+\msg_new:nnn { cvcontent } { unknown-head } { Unknown~project~head~'#1'. }
+\msg_new:nnn { cvcontent } { unknown-key } { Unknown~bullet~'#2'~in~'#1'. }
+
+% Read shared/<lang>/<subdir><file>.tex once; the keys it declares belong to <file>.
+\cs_new_protected:Npn \__cvc_load:nn #1#2
+  {
+    \bool_if_exist:cF { g__cvc_loaded_#2_bool }
+      {
+        \bool_new:c { g__cvc_loaded_#2_bool }
+        \tl_set:Nn \l__cvc_ns_tl {#2}
+        \file_input:n { \c__cvc_dir_tl / #1 #2 }
+      }
+  }
+
+\NewDocumentCommand \cvhead { m +m +m }
+  {
+    \tl_gclear_new:c { g__cvc_head_#1_title_tl }
+    \tl_gset:cn { g__cvc_head_#1_title_tl } {#2}
+    \tl_gclear_new:c { g__cvc_head_#1_meta_tl }
+    \tl_gset:cn { g__cvc_head_#1_meta_tl } {#3}
+  }
+
+\NewDocumentCommand \cvbullet { m +m }
+  {
+    \tl_gclear_new:c { g__cvc_bullet_ \l__cvc_ns_tl _#1_tl }
+    \tl_gset:cn { g__cvc_bullet_ \l__cvc_ns_tl _#1_tl } {#2}
+  }
+
+% itemize with the bullets of <file> named in the key list
+\cs_new_protected:Npn \__cvc_list:nn #1#2
+  {
+    \begin{itemize}
+    \clist_map_inline:nn {#2}
+      {
+        \tl_if_exist:cTF { g__cvc_bullet_#1_##1_tl }
+          { \item \tl_use:c { g__cvc_bullet_#1_##1_tl } }
+          { \msg_error:nnnn { cvcontent } { unknown-key } {#1} {##1} }
+      }
+    \end{itemize}
+  }
+
+\cs_new_protected:Npn \__cvc_entry:nnnn #1#2#3#4
+  { \entry {#1} { } {#2} { \__cvc_list:nn {#3} {#4} } }
+\cs_generate_variant:Nn \__cvc_entry:nnnn { vv }
+
+% Never split a project across pages.
+\box_new:N \l__cvc_entry_box
+\cs_new_protected:Npn \__cvc_project:nn #1#2
+  {
+    \__cvc_entry:vvnn
+      { g__cvc_head_ \l__cvc_head_tl _title_tl }
+      { g__cvc_head_ \l__cvc_head_tl _meta_tl }
+      {#1} {#2}
+  }
+
+\NewDocumentCommand \project { o m m }
+  {
+    \__cvc_load:nn { projects / } {#2}
+    \IfNoValueTF {#1}
+      { \tl_set:Nn \l__cvc_head_tl {#2} }
+      { \tl_set:Nn \l__cvc_head_tl {#1} }
+    \tl_if_exist:cF { g__cvc_head_ \l__cvc_head_tl _title_tl }
+      { \msg_error:nne { cvcontent } { unknown-head } { \l__cvc_head_tl } }
+    \vbox_set:Nn \l__cvc_entry_box
+      {
+        \cs_set_eq:NN \needspace \use_none:n
+        \__cvc_project:nn {#2} {#3}
+        \unskip \unpenalty \unskip \unpenalty \unskip
+      }
+    \needspace { \box_ht:N \l__cvc_entry_box }
+    \__cvc_project:nn {#2} {#3}
+  }
+
+\NewDocumentCommand \education { m }
+  {
+    \__cvc_load:nn { } { education }
+    \cvsection { \cvtitleeducation }
+    \__cvc_list:nn { education } {#1}
+  }
+
+\NewDocumentCommand \projects { } { \cvsection { \cvtitleprojects } }
+
+\NewDocumentCommand \otherexperience { }
+  { \file_input:n { \c__cvc_dir_tl / other-experience } }
+\ExplSyntaxOff
+
+\input{shared/\cvcontent@lang/details}

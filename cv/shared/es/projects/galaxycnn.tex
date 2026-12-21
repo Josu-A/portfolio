@@ -1,0 +1,7 @@
+% !TEX root = ../../../full-stack/es.tex
+\cvhead{galaxycnn}{GalaxyCNN: clasificación morfológica de galaxias con deep learning}
+  {\link{https://github.com/Josu-A/GalaxyCNN}{github.com/Josu-A/GalaxyCNN}}
+
+\cvbullet{resnet}{Implementé desde cero en Python y PyTorch una ResNet-50 de 23,6 millones de parámetros con 11 salidas jerárquicas que siguen el cuestionario de Galaxy Zoo, para que el modelo no diera respuestas contradictorias.}
+\cvbullet{entrenamiento}{Preparé los datos con Pandas, NumPy y scikit-learn en Jupyter y entrené el modelo en GPU con 15.000 imágenes, aumento de datos, weight decay y parada temprana, para que acertara también con galaxias que no había visto.}
+\cvbullet{resultado}{Obtuve un MAE del 6,33~\% y un MSE de 0,00996 en test, y comprobé que el weight decay era lo que más mejoraba el modelo mientras que el dropout no aportaba.}

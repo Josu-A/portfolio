@@ -1,0 +1,22 @@
+% !TEX root = ../../../full-stack/en.tex
+\cvhead{gral}{GRAL: AI-powered web platform for learning programming}
+  {Final-year project (9/10) \middot \link{https://github.com/Josu-A/gral}{github.com/Josu-A/gral}}
+
+\cvbullet{fullstack}{Built in TypeScript, JavaScript, React, Tailwind CSS, HTML and CSS a full-stack web application where students practise programming with feedback from an LLM.}
+\cvbullet{api}{Designed a REST API with Node.js, Express, JWT, PostgreSQL and Prisma ORM to protect students' accounts and data.}
+\cvbullet{mcp}{Integrated AI through a custom MCP server and isolated Docker containers, with no network and with memory limits, that run students' code so that the LLM gives feedback from real results without putting the server at risk.}
+
+% frontend
+\cvbullet{interfaz}{Built the interface with React, TypeScript, JavaScript, Tailwind CSS, HTML and CSS, with the Monaco editor embedded, so that students can write and run code in the browser without installing anything.}
+\cvbullet{api-consumo}{Consumed my own REST API (Node.js, Express, JWT and Zod) from the interface to save each student's attempts in PostgreSQL.}
+
+% backend
+\cvbullet{api-node}{Developed a REST API in Node.js, Express, TypeScript, JavaScript, PostgreSQL and Prisma ORM with separate domains (authentication, exercises, attempts and chats), so that each part can change without affecting the others.}
+\cvbullet{arquitectura}{Designed a modular architecture with separate domains (authentication, exercises, attempts and chats) and moved only code execution to a separate server, so that students' code could not affect the rest of the platform.}
+\cvbullet{seguridad}{Secured the API with access and refresh JWTs, bcrypt, Helmet, rate limiting and Zod validation, and logged activity with Winston, to protect students' accounts and diagnose errors.}
+\cvbullet{mcp-node}{Built an MCP server in Node.js that uses dockerode to create a Docker container with no network for each run, with time limits validated with Zod, so that an LLM gives feedback from real results without putting the server at risk.}
+
+% AI
+\cvbullet{tutor}{Developed with an LLM (Latxa, a Basque-language model) a programming tutor with chat and pedagogical feedback based on actually running the code, so that feedback does not rely on the model's guesses.}
+\cvbullet{mcp-agente}{Designed a custom MCP server that gives the agent code execution as a tool, in Docker containers with no network and with memory, process and time limits, to run students' code safely.}
+\cvbullet{llm-api}{Connected the LLM through the OpenAI SDK in an application with TypeScript, JavaScript, React, a Node.js REST API and PostgreSQL, so that the provider can be changed without touching the code.}

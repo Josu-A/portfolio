@@ -1,10 +1,44 @@
-# latexmk settings for this folder: plain `latexmk` builds all three CVs
-# and copies just the PDFs into the site's public/cv/ (aguijos.dev/cv/).
+# latexmk settings for this folder: plain `latexmk` builds every CV and copies
+# just the PDFs into the site's public/cv/ (aguijos.dev/cv/).
+use Cwd qw(getcwd);
+use File::Basename qw(dirname basename);
+use File::Copy qw(copy);
+use File::Path qw(make_path);
+
+my $cv_dir = getcwd();                # this folder (latexmk is run from here)
+
 $pdf_mode = 4;                        # 4 = lualatex
 $bibtex_use = 0;                      # no bibliography, skip bibtex
-@default_files = ('es.tex', 'en.tex', 'eu.tex');
-$jobname = 'josu-aguinaga-cv-%A';     # es.tex -> josu-aguinaga-cv-es.pdf
-$aux_dir = 'build';                   # everything is built here (gitignored),
-$out_dir = 'build';                   # incl. .synctex.gz from editor builds
-$out2_dir = '../public/cv';           # final copy for the site...
-@out2_exts = ('pdf');                 # ...PDF only
+
+# Every CV lives in a subfolder (full-stack/es.tex, python/es.tex, ...).
+# Empty files, versions not written yet, are skipped.
+@default_files = grep { -s } glob('*/{es,en,eu}.tex');
+
+# This folder's CVs are the site's main CVs (public/cv/josu-aguinaga-cv-es.pdf);
+# the others go to their own subfolder (public/cv/python/...).
+my $main_variant = 'full-stack';
+
+# Each CV is built from its own folder, into that folder's build/ (gitignored).
+# TeX looks in the CV's folder first, then here for the class, personal.tex
+# and the photo.
+$do_cd = 1;
+$ENV{'TEXINPUTS'} = join($search_path_separator, '.', $cv_dir, $ENV{'TEXINPUTS'} // '');
+$aux_dir = 'build';                   # everything is built here (build/es.pdf, ...),
+$out_dir = 'build';                   # incl. .synctex.gz for the VS Code viewer
+
+# Final copy for the site, after a successful run:
+# full-stack/build/es.pdf -> public/cv/josu-aguinaga-cv-es.pdf
+# python/build/es.pdf     -> public/cv/python/josu-aguinaga-cv-es.pdf
+END {
+    unless ($?) {
+        for my $tex (@default_files) {
+            my $folder = dirname($tex);
+            my $lang = basename($tex, '.tex');
+            my $from = "$cv_dir/$folder/build/$lang.pdf";
+            my $to_dir = "$cv_dir/../public/cv" . ($folder eq $main_variant ? '' : "/$folder");
+            next unless -f $from;
+            make_path($to_dir);
+            copy($from, "$to_dir/josu-aguinaga-cv-$lang.pdf") or warn "Could not copy $from to $to_dir: $!\n";
+        }
+    }
+}

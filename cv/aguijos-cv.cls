@@ -16,6 +16,7 @@
 %%              \link{url}{text}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{aguijos-cv}[2026/12/01 aguijos CV design]
+\RequirePackage{fix-cm}
 \LoadClass[10pt,a4paper]{article}
 
 \RequirePackage[a4paper,left=16mm,right=16mm,top=14mm,bottom=17mm,footskip=9mm]{geometry}
@@ -39,7 +40,6 @@
 \definecolor{body}{HTML}{2B2C28}    % running text
 \definecolor{muted}{HTML}{5E6866}   % meta lines, contact text
 \definecolor{accent}{HTML}{2B8073}  % headings, icons, dates, links
-\definecolor{hair}{HTML}{BFDCD7}    % heading rules
 
 % ------------------------------------------------------------
 %  Type: IBM Plex Sans (+ Condensed for headings), ships with TeX Live
@@ -97,7 +97,7 @@
   \if\relax\detokenize{#1}\relax\else
     \hspace{0.6em}{\fontsize{8.5}{10}\selectfont\color{muted}#1}%
   \fi
-  \hspace{3mm}{\color{hair}\leaders\hrule height 0.62ex depth -0.53ex\hfill}\kern0pt\par
+  \par
   \nobreak\vspace{2.2mm}\nobreak}
 
 % \entry{title}{dates}{meta line}{body}
