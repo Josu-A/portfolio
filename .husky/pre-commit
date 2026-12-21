@@ -12,10 +12,10 @@ if git diff --cached --name-only -- cv/ | grep -q .; then
     fi
     echo "pre-commit: rebuilding CV PDFs..."
     (cd cv && latexmk -silent -interaction=nonstopmode >/dev/null) || {
-        echo "pre-commit: CV build failed, see cv/build/*.log" >&2
+        echo "pre-commit: CV build failed, see cv/*/build/*.log" >&2
         exit 1
     }
-    git add public/cv/*.pdf
+    git add public/cv
 fi
 
 pnpm dlx lint-staged
